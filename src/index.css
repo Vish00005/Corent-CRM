@@ -1,0 +1,248 @@
+@import "tailwindcss";
+
+@layer base {
+  :root,
+  [data-concept="precision"] {
+    --bg-canvas: #DDE5EA;
+    --bg-canvas-gradient: linear-gradient(135deg, #E4ECF0 0%, #D5E2E6 50%, #DCE4EC 100%);
+    --bg-surface: rgba(255, 255, 255, 0.44);
+    --bg-elevated: rgba(255, 255, 255, 0.65);
+    --bg-subtle: rgba(255, 255, 255, 0.30);
+    --border-hairline: rgba(255, 255, 255, 0.68);
+    --border-strong: rgba(15, 23, 42, 0.14);
+    --glass-blur: blur(24px) saturate(180%);
+    --glass-highlight: inset 0 1px 1px rgba(255, 255, 255, 0.9), inset 0 -1px 1px rgba(15, 23, 42, 0.04);
+    --glass-shadow: 0 12px 32px rgba(15, 23, 42, 0.07);
+
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --text-muted: #64748B;
+
+    --accent: #0D9488;
+    --accent-hover: #0F766E;
+    --accent-soft: rgba(13, 148, 136, 0.10);
+    --accent-contrast: #FFFFFF;
+
+    --gold: #C89B3C;
+    --danger: #DC2626;
+    --danger-soft: rgba(220, 38, 38, 0.10);
+    --warning: #D97706;
+    --warning-soft: rgba(217, 119, 6, 0.10);
+    --info: #2563EB;
+    --info-soft: rgba(37, 99, 235, 0.10);
+
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.14);
+  }
+
+  [data-concept="slate"] {
+    --bg-canvas: #050507;
+    --bg-canvas-gradient: #050507;
+    --bg-surface: rgba(18, 18, 22, 0.74);
+    --bg-elevated: rgba(28, 28, 34, 0.88);
+    --bg-subtle: rgba(12, 12, 15, 0.62);
+    --border-hairline: rgba(255, 255, 255, 0.10);
+    --border-strong: rgba(255, 255, 255, 0.20);
+    --glass-blur: blur(24px) saturate(140%);
+    --glass-highlight: inset 0 1px 1px rgba(255, 255, 255, 0.10), inset 0 -1px 1px rgba(0, 0, 0, 0.40);
+    --glass-shadow: 0 14px 38px rgba(0, 0, 0, 0.65);
+
+    --text-primary: #FAFAFA;
+    --text-secondary: #A1A1AA;
+    --text-muted: #71717A;
+
+    --accent: #14B8A6;
+    --accent-hover: #0D9488;
+    --accent-soft: rgba(20, 184, 166, 0.14);
+    --accent-contrast: #042F2E;
+
+    --gold: #D4A84B;
+    --danger: #F87171;
+    --danger-soft: rgba(248, 113, 113, 0.14);
+    --warning: #FBBF24;
+    --warning-soft: rgba(251, 191, 36, 0.14);
+    --info: #60A5FA;
+    --info-soft: rgba(96, 165, 250, 0.14);
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.65);
+  }
+
+  [data-concept="velocity"] {
+    --bg-canvas: #EDF2F4;
+    --bg-canvas-gradient:
+      radial-gradient(at 18% 20%, rgba(15, 118, 110, 0.13) 0px, transparent 46%),
+      radial-gradient(at 82% 80%, rgba(200, 155, 60, 0.09) 0px, transparent 48%),
+      #EDF2F4;
+    --bg-surface: rgba(255, 255, 255, 0.68);
+    --bg-elevated: rgba(255, 255, 255, 0.84);
+    --bg-subtle: rgba(255, 255, 255, 0.46);
+    --border-hairline: rgba(17, 24, 39, 0.09);
+    --border-strong: rgba(17, 24, 39, 0.16);
+    --glass-blur: blur(16px) saturate(160%);
+    --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+
+    --text-primary: #111827;
+    --text-secondary: #4B5563;
+    --text-muted: #6B7280;
+
+    --accent: #0F766E;
+    --accent-hover: #115E59;
+    --accent-soft: rgba(15, 118, 110, 0.10);
+    --accent-contrast: #FFFFFF;
+
+    --gold: #B48327;
+    --danger: #B91C1C;
+    --danger-soft: rgba(185, 28, 28, 0.10);
+    --warning: #B45309;
+    --warning-soft: rgba(180, 83, 9, 0.10);
+    --info: #1D4ED8;
+    --info-soft: rgba(29, 78, 216, 0.10);
+
+    --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.04);
+    --shadow-md: 0 4px 12px rgba(17, 24, 39, 0.08);
+    --shadow-lg: 0 14px 36px rgba(17, 24, 39, 0.14);
+  }
+
+  :root {
+    /* Inner Radius = Outer - Padding */
+    --radius-modal: 20px;
+    --pad-modal: 12px;
+    --radius-modal-inner: 8px;
+
+    --radius-card: 16px;
+    --pad-card: 8px;
+    --radius-card-inner: 8px;
+
+    --radius-panel: 14px;
+    --pad-panel: 6px;
+    --radius-panel-inner: 8px;
+
+    /* Custom easing curves */
+    --ease-custom: cubic-bezier(0.645, 0.045, 0.355, 1);
+    --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * {
+    box-sizing: border-box;
+    border-color: var(--border-hairline);
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg-canvas-gradient);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-style: normal;
+  }
+
+  /* Apply glassmorphism backdrop-filter across all surface/card/modal/aside containers */
+  aside,
+  header,
+  [role="dialog"],
+  [role="tooltip"] {
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+  }
+
+  .border {
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-highlight), var(--glass-shadow, 0 8px 24px rgba(15, 23, 42, 0.06));
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+    font-style: normal;
+  }
+}
+
+/* Tabular numbers for counts, currency, dates, and phone numbers */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mono ONLY where needed (phone numbers, IDs, token values) */
+.font-mono-code {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 44px minimum tap target via ::before hit area */
+@layer components {
+  .tap-target {
+    position: relative;
+  }
+
+  .tap-target::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    min-width: 44px;
+    min-height: 44px;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+/* Button press feedback: scale to 0.97 on :active, GPU-accelerated */
+.btn-press {
+  will-change: transform;
+  transition:
+    transform 140ms var(--ease-custom),
+    background-color 150ms var(--ease-out-expo),
+    border-color 150ms var(--ease-out-expo),
+    color 150ms var(--ease-out-expo);
+}
+
+.btn-press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Hover effects strictly inside @media (hover: hover) and (pointer: fine) */
+@media (hover: hover) and (pointer: fine) {
+  /* Move child on hover, never the hovered element itself, to avoid flicker */
+  .hover-nudge .nudge-child {
+    will-change: transform;
+    transition: transform 180ms var(--ease-custom);
+  }
+  .hover-nudge:hover .nudge-child {
+    transform: translateX(2px);
+  }
+
+  .btn-accent:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+  }
+
+  .btn-ghost:hover:not(:disabled) {
+    background-color: var(--bg-elevated);
+  }
+}
+
+/* Skeleton shimmer */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--bg-elevated) 25%,
+    var(--border-hairline) 50%,
+    var(--bg-elevated) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.2s var(--ease-custom) infinite;
+}
